@@ -1,9 +1,11 @@
 import { useState } from 'react'
-import { Outlet, Link, useLocation } from 'react-router-dom'
+import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom'
 import './Dashboard.css'
+import { clearAuthToken } from '../auth/auth'
 
 const Dashboard = () => {
   const location = useLocation()
+  const navigate = useNavigate()
   const [sidebarOpen, setSidebarOpen] = useState(true)
   const [expandedGroups, setExpandedGroups] = useState({
     work: true,
@@ -69,11 +71,16 @@ const Dashboard = () => {
     return location.pathname === path
   }
 
+  const onLogout = () => {
+    clearAuthToken()
+    navigate('/login', { replace: true })
+  }
+
   return (
     <div className="dashboard">
       <aside className={`sidebar ${sidebarOpen ? 'open' : 'closed'}`}>
         <div className="sidebar-header">
-          <h2>ERP System</h2>
+          <h2>APES</h2>
           <button 
             className="toggle-btn"
             onClick={() => setSidebarOpen(!sidebarOpen)}
@@ -121,6 +128,9 @@ const Dashboard = () => {
       <main className="main-content">
         <header className="top-header">
           <h1>Dashboard</h1>
+          <button className="toggle-btn" onClick={onLogout}>
+            Logout
+          </button>
         </header>
         <div className="content-area">
           <Outlet />

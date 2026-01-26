@@ -1,5 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import Dashboard from './components/Dashboard'
+import RequireAuth from './auth/RequireAuth'
+import Login from './pages/Login'
 // Work group pages
 import Transactions from './pages/Transactions'
 import Master from './pages/Master'
@@ -25,7 +27,16 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Dashboard />}>
+        <Route path="/login" element={<Login />} />
+
+        <Route
+          path="/"
+          element={
+            <RequireAuth>
+              <Dashboard />
+            </RequireAuth>
+          }
+        >
           <Route index element={<Navigate to="/transactions" replace />} />
           {/* Work group routes */}
           <Route path="transactions" element={<Transactions />} />
@@ -47,6 +58,8 @@ function App() {
           {/* Others group routes */}
           <Route path="latest-update" element={<LatestUpdate />} />
         </Route>
+
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   )
